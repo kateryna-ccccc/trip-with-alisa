@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Англія з Алісою</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1 id="title">Англія з Алісою</h1>
+    <button class="out" id="logout" hidden>Вийти</button>
+  </div>
+  <p class="sub">Що хочемо зробити разом. Коли зробили, додаємо фото, і план стає спогадом.</p>
+
+  <!-- екран входу -->
+  <section class="login" id="login" hidden>
+    <div class="hw">Привіт!</div>
+    <p class="sub">Введи свою пошту, і ми надішлемо посилання для входу.</p>
+    <form id="loginf">
+      <input type="email" id="email" placeholder="name@gmail.com" autocomplete="email" aria-label="Пошта">
+      <button class="main" type="submit">Надіслати посилання</button>
+    </form>
+    <div class="err" id="loginerr"></div>
+  </section>
+
+  <!-- основний екран -->
+  <section id="app" hidden>
+    <div class="prog">
+      <span class="big" id="cnt">0 з 0</span>
+      <span class="hw" style="font-size:22px;color:var(--soft)">зроблено</span>
+      <span class="pct" id="pct">0%</span>
+    </div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="barw"><i id="bar"></i></div>
+
+    <form class="add" id="addf">
+      <input id="newt" type="text" placeholder="нова мрія… наприклад, скони з чаєм" maxlength="80" aria-label="Нова справа">
+      <button class="main" type="submit">Додати</button>
+    </form>
+    <div class="err" id="adderr"></div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden><div class="hw">Тут поки порожньо</div>Додай першу справу, яку хочете зробити разом.</div>
+  </section>
+
+  <p class="note" id="status">Завантажую…</p>
+</div>
+
+<!-- вікно однієї справи -->
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle">
+    <h2 id="stitle"></h2>
+    <div class="big-ph" id="sph" tabindex="0"></div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <label for="ttl">Назва</label>
+    <input type="text" id="ttl" maxlength="80">
+    <label for="capt">Підпис до фото (необов'язково)</label>
+    <textarea id="capt" maxlength="300" placeholder="вода в термах реально зелена"></textarea>
+    <div class="meta" id="smeta"></div>
+    <div class="err" id="serr"></div>
+    <div class="row">
+      <button class="main grow" id="save">Зберегти</button>
+      <button id="close">Закрити</button>
+    </div>
+    <div class="row">
+      <button id="undo" hidden>Ще не зроблено</button>
+      <button class="danger" id="del">Видалити</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
