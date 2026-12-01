@@ -1,6 +1,3 @@
-# Англія з Алісою
-
-Спільний список того, що ми хочемо зробити в Англії. Коли справу зроблено, додаємо фото, і порожня рамка стає полароїдом.
 
 Звичайний статичний сайт (HTML + CSS + JS), без збірки. Дані й фото зберігаються в [Supabase](https://supabase.com), а сам сайт розміщено на GitHub Pages.
 
@@ -16,7 +13,7 @@
 
 ## Налаштування (один раз)
 
-1. **Supabase.** Створи проєкт, далі SQL Editor → New query. Встав туди `supabase/setup.sql`, **заміни дві пошти** на свою й Алісину і натисни Run.
+1. **Supabase.** Створи проєкт, далі SQL Editor → New query. Встав туди `supabase/setup.sql`, **заміни дві пошти** на . і натисни Run.
 2. **Ключі.** Project Settings → API. Скопіюй `Project URL` і `anon public` key у `config.js`.
 3. **GitHub Pages.** У репозиторії: Settings → Pages → Source: *Deploy from a branch* → `main` / root. За хвилину сайт буде за адресою `https://<логін>.github.io/<репо>/`.
 4. **Адреса для входу.** У Supabase: Authentication → URL Configuration. В *Site URL* і *Redirect URLs* встав адресу сайту з кроку 3.
